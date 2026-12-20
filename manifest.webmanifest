@@ -1,0 +1,29 @@
+{
+ "name": "Vale la fila",
+ "short_name": "Vale la fila",
+ "description": "Disney y Epic Universe, enero de 2027: ¿vale la pena la fila?",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0F1A3C",
+ "theme_color": "#0F1A3C",
+ "lang": "es",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
