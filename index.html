@@ -6,25 +6,22 @@
 <title>Vale la fila</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#0F1A3C">
+<meta name="theme-color" content="#F2F2F7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Vale la fila">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap">
 <style>
 /* Mundo único: azul marino y dorado, hecho para leerse con una mano en la fila.
    Diseño: una columna, tres pasos arriba, veredicto abajo. */
 :root{
-  --bg:#0F1A3C; --panel:#17234D; --panel2:#1E2C5E; --line:#2A3A72;
-  --text:#FFFFFF; --muted:#B8C3E6; --gold:#FFD166; --on-gold:#0F1A3C;
-  --go:#34D399; --ok:#7DD3FC; --wait:#FBBF24; --skip:#F87171; --pass:#5EEAD4;
-  --display:'Bricolage Grotesque','DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
-  color-scheme:dark;
+  --bg:#F2F2F7; --panel:#FFFFFF; --panel2:#F2F2F7; --line:#D1D1D6;
+  --text:#111111; --muted:#636368; --gold:#0066D6; --on-gold:#FFFFFF;
+  --go:#1E7A36; --ok:#0066D6; --wait:#A64B00; --skip:#C4001A; --pass:#0066D6;
+  --display:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  color-scheme:light;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);-webkit-text-size-adjust:100%}
@@ -56,7 +53,7 @@ select{width:100%;min-height:52px;font:inherit;font-size:17px;font-weight:500;co
 .tol input[type=range]{width:100%;accent-color:var(--gold);min-height:32px}
 .tol b{color:var(--gold)}
 .verdict{border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px;border:2px solid var(--vc);background:var(--panel)}
-.badge{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:var(--vc);color:#0F1A3C;font-weight:800;font-size:14px;letter-spacing:1.5px;padding:7px 14px;border-radius:999px;text-transform:uppercase}
+.badge{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:var(--vc);color:#FFFFFF;font-weight:800;font-size:14px;letter-spacing:1.5px;padding:7px 14px;border-radius:999px;text-transform:uppercase}
 .badge svg{width:18px;height:18px}
 .verdict h2{font-family:var(--display);font-weight:800;font-size:30px;line-height:1.1;margin:0;text-wrap:balance}
 .verdict p{margin:0;font-size:17px;line-height:1.45;color:var(--muted)}
@@ -87,7 +84,7 @@ select{width:100%;min-height:52px;font:inherit;font-size:17px;font-weight:500;co
 .hbar.best:not(.cur){background:var(--go)}
 .hval{font-size:9px;color:var(--muted);height:12px;line-height:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .hlab{font-size:11px;color:var(--muted);height:16px;line-height:16px}
-.hline{position:absolute;left:0;right:0;height:0;border-top:2px dashed #fff;opacity:.9;pointer-events:none}
+.hline{position:absolute;left:0;right:0;height:0;border-top:2px dashed #111;opacity:.9;pointer-events:none}
 .hline span{position:absolute;right:0;top:-18px;font-size:11px;font-weight:700;background:var(--panel);padding:0 4px;border-radius:4px}
 .hours{--bh:calc(140px - 32px - 28px)}
 .hbar{max-height:calc(100% - 28px)}
@@ -112,10 +109,10 @@ select{width:100%;min-height:52px;font:inherit;font-size:17px;font-weight:500;co
 .pwho{font-size:13px;color:var(--muted);margin-top:2px}
 .maplink{display:block;color:var(--gold);font-weight:700;font-size:15px;text-underline-offset:3px;padding:8px 0}
 .mapcard svg{display:block;border-radius:14px}
-.mapcard svg .dot{fill:#6B7AB0}
-.mapcard svg .lbl{fill:#B8C3E6;stroke:#0F1A3C;stroke-width:2.5;paint-order:stroke}
-.mapcard svg.lightmap .dot{fill:#17234D;stroke:#fff;stroke-width:1}
-.mapcard svg.lightmap .lbl{fill:#0F1A3C;stroke:#fff;stroke-width:2.5}
+.mapcard svg .dot{fill:#636368}
+.mapcard svg .lbl{fill:#111;stroke:#fff;stroke-width:2.5;paint-order:stroke}
+.mapcard svg.lightmap .dot{fill:#3A3A3C;stroke:#fff;stroke-width:1}
+.mapcard svg.lightmap .lbl{fill:#111;stroke:#fff;stroke-width:2.5}
 @media (max-width:380px){h1{font-size:34px}.stat div:first-child{font-size:20px}}
 @media (prefers-reduced-motion:no-preference){.verdict{transition:border-color .2s}}
 [data-tab][hidden]{display:none!important}
@@ -137,6 +134,45 @@ select{width:100%;min-height:52px;font:inherit;font-size:17px;font-weight:500;co
 h1{font-size:30px}
 #days{flex-wrap:nowrap;overflow-x:auto;margin:0 -18px;padding:2px 18px;scrollbar-width:none}
 #days .chip{flex:none}
+/* Estilo J: iPhone limpio */
+header h1{font-size:34px;font-weight:700;letter-spacing:-.5px}
+header .eyebrow{order:2;text-transform:none;letter-spacing:0;font-size:15px;font-weight:400;color:var(--muted)}
+header{display:flex;flex-direction:column;gap:2px}
+header .lead{order:3}
+main{gap:16px}
+.card{border:0;border-radius:18px}
+.chip{border:0;background:var(--panel);font-weight:600}
+.card .chip,.card select,.card .wait button.step-btn,.card .wait .field{background:var(--panel2)}
+.card .chip[aria-pressed="true"],.chip[aria-pressed="true"],.card .chip.main{background:var(--gold);color:#fff}
+.step{font-weight:700}
+section[data-tab="hoy"]{background:none;padding:0}
+section[data-tab="hoy"]>.step{display:none}
+section[data-tab="hoy"] #days{margin:0;padding:2px 0}
+.next{border:0;background:var(--panel);margin:12px 0}
+.next .eyebrow{color:var(--muted);text-transform:none;letter-spacing:0}
+.next .t{font-weight:700}
+.prog{background:var(--line)}
+#plan>.note{margin:0 4px 12px}
+#plan .prows{background:var(--panel);border-radius:18px;padding:0 14px;gap:0;margin-bottom:12px}
+#plan .prow{position:relative;background:none;border:0;border-radius:0;padding:12px 66px 12px 0;gap:12px}
+#plan .prow+.prow{border-top:.5px solid var(--line)}
+#plan .prow.isnext .ptime{color:var(--gold);font-weight:700}
+#plan .ptime{position:absolute;right:0;top:13px;color:var(--muted);font-weight:400;font-size:15px}
+#plan .plink{text-decoration:none;font-weight:600;font-size:16px}
+#plan .ptxt{font-size:16px}
+#plan input[type=checkbox]{appearance:none;-webkit-appearance:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);margin:0;cursor:pointer}
+#plan .prow:has(.m-MultiPass,.m-Express) input{border-color:#007AFF}
+#plan .prow:has(.m-Fila) input{border-color:#FF9500}
+#plan input[type=checkbox]:checked{background:#34C759;border-color:#34C759!important;box-shadow:inset 0 0 0 3px #fff}
+.ptag{border:0;background:none;padding:0;font-size:12px;font-weight:600}
+.ptag.m-Fila{color:var(--wait)}
+#todo .prow{background:var(--panel2);border:0}
+.tag{border:0;background:var(--panel2)}
+.tabs{background:rgba(255,255,255,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:.5px solid var(--line)}
+.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600}
+.tabs button[aria-selected="true"]{background:none;color:var(--gold)}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#sa{display:none}
 </style>
 </head>
 <body>
@@ -200,10 +236,10 @@ h1{font-size:30px}
   <p class="note">Datos: thrill-data.com (esperas estándar, consultadas el 5 de diciembre de 2026): promedio, máximo y espera típica por hora. Las atracciones sin perfil por hora usan el promedio del día. Horarios: Disney publicado (ThemeParks.wiki); Epic el 27 de enero: 10:00 a 8:00 p. m., confirmado por Universal (la entrada anticipada de 9:00 es solo para hoteles de Universal). Esperas en vivo: ThemeParks.wiki; las zonas y las alturas son aproximadas. Ubicaciones de las atracciones: ThemeParks.wiki (aproximadas); los minutos a pie son una estimación con coche de bebé. Confirme todo en la app del parque. La espera que marca la app puede ser mayor o menor a la real.</p>
 </main>
 <nav class="tabs" role="tablist" aria-label="Secciones">
-  <button type="button" role="tab" data-go="hoy" aria-selected="true">Hoy</button>
-  <button type="button" role="tab" data-go="fila" aria-selected="false">¿Hago fila?</button>
-  <button type="button" role="tab" data-go="nina" aria-selected="false">La niña</button>
-  <button type="button" role="tab" data-go="antes" aria-selected="false">Antes de ir</button>
+  <button type="button" role="tab" data-go="hoy" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span>Hoy</span></button>
+  <button type="button" role="tab" data-go="fila" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>¿Hago fila?</span></button>
+  <button type="button" role="tab" data-go="nina" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21c1-5 13-5 14 0"/></svg><span>La niña</span></button>
+  <button type="button" role="tab" data-go="antes" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7l2 2 3-4M4 17l2 2 3-4M12 7h8M12 17h8"/></svg><span>Antes de ir</span></button>
 </nav>
 
 <script>
@@ -218,6 +254,7 @@ const $ = id => document.getElementById(id);
 const PARK_ORDER = ['mk','ak','epcot','hs','epic'];
 const PX = {"epcot": {"Akershus": [28.370588, -81.546728]}};
 const PLAN = {"ak":{"r":"Flight of Passage a las 8:00 en fila estándar. Reserven Everest, Na'vi y Safari entre 9:30 y 11:30; al usar una, agreguen Kali si está abierta. Aquí no hay niveles.","w":[["7:30","","Llegar a la puerta (abre 8:00). Sin entrada anticipada (es solo para hoteles de Disney).","-","Todos"],["8:00","Avatar Flight of Passage","","Fila","Adultos; la niña espera con un adulto (Rider Switch)"],["9:30","Expedition Everest","","Multi Pass","Adultos con Rider Switch (112 cm)"],["10:30","Na'vi River Journey","","Multi Pass","Todos"],["11:30","Kilimanjaro Safaris","","Multi Pass","Todos"],["12:30","","Almuerzo","-","Todos"],["13:30","Gorilla Falls Exploration Trail","","Fila","Todos"],["14:00","Wildlife Express Train","","Fila","Todos"],["14:30","Festival of the Lion King","","Show","Todos"],["15:00","Kali River Rapids","","Multi Pass","Todos (la niña sube con 97 cm). Agregar si está abierta"],["16:00","Zootopia: Better Zoogether!","","Fila","Todos"],["16:30","Bluey's Wild World","","Fila","Todos"],["17:15","","Segunda vuelta con lo que quedó (Everest está en 26 min a las 5:00 p. m.)","-","Todos"],["18:00","","Salida a Disney Springs: cena (7:00 p. m.). Ese día Animal Kingdom no tiene desfiles ni espectáculo nocturno (calendario de Disney)","-","Todos"]]},"epcot":{"r":"Reserven Frozen (Nivel 1), Spaceship Earth y Soarin' en horarios tempranos; al usar una, agreguen Remy y Test Track. Guardians en fila estándar a las 9:00.","w":[["8:30","","Llegar a la puerta (abre 9:00)","-","Todos"],["9:00","Guardians of the Galaxy","","Fila","Adultos; la niña espera con un adulto (Rider Switch, 107 cm)"],["9:45","Spaceship Earth","","Multi Pass","Todos"],["10:30","Soarin' Across America","","Multi Pass","Adultos con Rider Switch (102 cm)"],["11:30","Frozen Ever After","","Multi Pass","Todos"],["12:15","Gran Fiesta Tour","","Fila","Todos"],["13:00","","ALMUERZO: Akershus Royal Banquet Hall (Noruega)","Reserva","Todos"],["14:30","Remy's Ratatouille","","Multi Pass","Todos. Agregar"],["15:30","Test Track","","Multi Pass","Adultos con Rider Switch (102 cm). Agregar"],["16:30","Living with the Land","","Fila","Todos"],["17:00","The Seas with Nemo","","Fila","Todos"],["17:30","Journey Into Imagination","","Fila","Todos"],["18:15","Mission: SPACE","","Fila","Adultos (102 cm). Opcional"],["20:15","","Luminous: The Symphony of Us, 9:00 p. m. (confirmado por Disney). Busquen sitio en el World Showcase Lagoon 30 a 45 min antes. Cena ligera al salir","-","Todos"]]},"epic":{"r":"Epic abre 10:00 (confirmado). Lo corto va primero en fila (Dragon Racer's 24, Hiccup 28, Monsters 22); Express en Werewolf, Mario Kart, Yoshi, Mine-Cart y Ministry. Fyre Drill está cerrada.","w":[["9:30","","Llegar a la puerta (abre 10:00, confirmado; sin entrada anticipada: no se hospedan en Universal).","-","4 adultos"],["10:00","Dragon Racer","","Fila","4 adultos"],["10:30","Hiccup's Wing Gliders","","Fila","4 adultos"],["11:00","Curse of the Werewolf","","Express","4 adultos"],["11:30","Monsters Unchained","","Fila","4 adultos"],["12:00","Mario Kart","","Express","4 adultos"],["13:00","Yoshi's Adventure","","Express","4 adultos"],["13:30","Mine-Cart Madness","","Express","4 adultos"],["14:15","","Almuerzo","-","4 adultos"],["15:00","Harry Potter and the Battle","","Express","4 adultos"],["15:45","Le Cirque Arcanus","","Show","4 adultos"],["17:00","Stardust Racers","","Fila","4 adultos"],["17:45","Constellation Carousel","","Fila","4 adultos"],["18:15","","Meet Toothless: se omite (fila larga todo el día y no entra con Express). Fyre Drill: cerrada.","-","4 adultos"],["18:30","","The Untrainable Dragon (show) y Bowser Jr. Challenge; cena ligera al salir","-","4 adultos"]]},"mk":{"r":"Reserven Peter Pan (Nivel 1), Space Mountain y Haunted Mansion en horarios tempranos; al usar una, agreguen otra. Seven Dwarfs a las 9:00 y TRON después de los fuegos, los dos en fila estándar. Pirates está cerrada.","w":[["8:30","","Llegar a la puerta (abre 9:00)","-","Todos"],["9:00","Seven Dwarfs Mine Train","","Fila","Todos (la niña sube con 97 cm)"],["10:00","Space Mountain","","Multi Pass","Adultos con Rider Switch (112 cm)"],["10:45","Haunted Mansion","","Multi Pass","Todos"],["11:30","Peter Pan's Flight","","Multi Pass","Todos"],["12:15","Big Thunder Mountain","","Multi Pass","Todos (97 cm). Agregar"],["13:00","","Almuerzo","-","Todos"],["14:00","Jungle Cruise","","Multi Pass","Todos. Agregar"],["14:45","Tiana's Bayou Adventure","","Multi Pass","Adultos con Rider Switch (102 cm). Agregar; confirmar que esté abierta"],["15:30","The Many Adventures of Winnie","","Fila","Todos"],["16:15","Under the Sea","","Fila","Todos"],["17:00","\"it's a small world\"","","Fila","Todos"],["17:45","Mickey's PhilharMagic","","Fila","Todos"],["18:30","","Cena ligera","-","Todos"],["19:15","","Buscar lugar para los fuegos","-","Todos"],["20:00","","Fuegos artificiales Happily Ever After, 8:00 p. m. (el parque cierra 9:00 p. m.)","-","Todos"],["20:20","TRON Lightcycle","","Fila","Adultos (122 cm). Entrar a la fila antes de las 9:00 p. m.; la niña espera con un adulto (Rider Switch)"]]},"hs":{"r":"Reserven Slinky (Nivel 1), Tower of Terror y Toy Story en horarios tempranos; al usar una, agreguen Runaway Railway y Smugglers Run. Rise en fila estándar a la apertura.","w":[["8:30","","Llegar a la puerta (abre 9:00). Ir directo a Galaxy's Edge, al fondo del parque.","-","Todos"],["9:00","Star Wars: Rise","","Fila","Adultos con Rider Switch (102 cm)"],["10:15","Toy Story Mania","","Multi Pass","Todos"],["11:00","Slinky Dog Dash","","Multi Pass","Todos (97 cm)"],["11:45","The Twilight Zone Tower of Terror","","Multi Pass","Adultos con Rider Switch (102 cm)"],["12:30","","Almuerzo","-","Todos"],["13:30","The Little Mermaid","","Show","Todos"],["14:30","Mickey & Minnie's Runaway","","Multi Pass","Todos. Agregar"],["15:15","Millennium Falcon","","Multi Pass","Todos (97 cm). Agregar"],["16:00","Rock 'n' Roller Coaster","","Multi Pass","Adultos con Rider Switch (122 cm). Agregar si hay"],["17:00","Alien Swirling Saucers","","Fila","Todos (81 cm)"],["19:30","","Cena ligera. Espectáculos (confirmados por Disney): Wonderful World of Animation 9:00 p. m. y Fantasmic! 9:30 p. m., ambos al cierre del parque (9:00 p. m.). Es tarde para la niña: opcional","-","Todos"]]}};
+var curTab='hoy';
 const DAYS = [
   { k:'d25', date:'2027-01-25', lab:'Lun 25', park:'ak' },
   { k:'d26', date:'2027-01-26', lab:'Mar 26', park:'epcot' },
@@ -360,7 +397,7 @@ function hoursChart(r, w){
   line.append(el('span',{text:'Ahora '+w}));
   chart.append(line);
   wrap.append(chart);
-  wrap.append(el('div',{class:'note',text:'Dorado: la hora elegida. Verde: la hora más baja del día. Las horas están en a. m. hasta el 11 y p. m. desde el 12 (1 = 1 p. m.).'}));
+  wrap.append(el('div',{class:'note',text:'Azul: la hora elegida. Verde: la hora más baja del día. Las horas están en a. m. hasta el 11 y p. m. desde el 12 (1 = 1 p. m.).'}));
   return wrap;
 }
 
@@ -391,7 +428,7 @@ function mapCard(r, alts){
   const svg=sv('svg',{viewBox:'0 0 '+wid.toFixed(0)+' '+hei.toFixed(0),role:'img','aria-label':'Mapa de '+P.name+' con la atracción elegida'});
   svg.style.width='100%'; svg.style.height='auto'; svg.style.maxHeight='460px';
   const defs=sv('defs'); const cp=sv('clipPath',{id:'mapclip'}); cp.append(sv('rect',{x:0,y:0,width:wid,height:hei,rx:14})); defs.append(cp); svg.append(defs);
-  svg.append(sv('rect',{x:0,y:0,width:wid,height:hei,rx:14,fill:'#0F1A3C'}));
+  svg.append(sv('rect',{x:0,y:0,width:wid,height:hei,rx:14,fill:'#E5E5EA'}));
   if (state.tiles){
     const g=sv('g',{'clip-path':'url(#mapclip)'});
     const x0=Math.floor((minX-pad/S)/256), x1=Math.floor((minX+(wid-pad)/S)/256), y0=Math.floor((minY-pad/S)/256), y1=Math.floor((minY+(hei-pad)/S)/256);
@@ -416,15 +453,15 @@ function mapCard(r, alts){
   alts.forEach(a=>{
     if (!a.c) return; const [px,py]=pr(a.c);
     const g=sv('g',{style:'cursor:pointer'}); g.append(sv('title',{},a.n));
-    g.append(sv('circle',{cx:px,cy:py,r:9,fill:'#5EEAD4',stroke:'#0F1A3C','stroke-width':1.5}), sv('text',{x:px,y:py+4,'text-anchor':'middle','font-size':11,'font-weight':800,fill:'#0F1A3C'},String(altSet.get(a))));
+    g.append(sv('circle',{cx:px,cy:py,r:9,fill:'#0066D6',stroke:'#FFFFFF','stroke-width':1.5}), sv('text',{x:px,y:py+4,'text-anchor':'middle','font-size':11,'font-weight':800,fill:'#FFFFFF'},String(altSet.get(a))));
     g.addEventListener('click',()=>{ state.ride=P.rides.indexOf(a); state.pass=false; renderRides(); syncControls(); render(); });
     svg.append(g);
   });
   if (r.c){
     const [px,py]=pr(r.c);
-    svg.append(sv('circle',{cx:px,cy:py,r:15,fill:'none',stroke:'#FFD166','stroke-width':2.5}), sv('circle',{cx:px,cy:py,r:8,fill:'#FFD166',stroke:'#0F1A3C','stroke-width':1.5}));
+    svg.append(sv('circle',{cx:px,cy:py,r:15,fill:'none',stroke:'#FF3B30','stroke-width':2.5}), sv('circle',{cx:px,cy:py,r:8,fill:'#FF3B30',stroke:'#FFFFFF','stroke-width':1.5}));
     const anchor=px>wid*0.65?'end':(px<wid*0.35?'start':'middle'); const dx=anchor==='end'?-18:(anchor==='start'?18:0); const dy=anchor==='middle'?-20:4;
-    svg.append(sv('text',{x:px+dx,y:py+dy,'text-anchor':anchor,'font-size':11.5,'font-weight':800,fill:'#FFD166',stroke:'#0F1A3C','stroke-width':3.5,'paint-order':'stroke'},r.n));
+    svg.append(sv('text',{x:px+dx,y:py+dy,'text-anchor':anchor,'font-size':11.5,'font-weight':800,fill:'#111111',stroke:'#FFFFFF','stroke-width':3.5,'paint-order':'stroke'},r.n));
   }
   box.append(svg);
   const row=el('div',{class:'chips'});
@@ -432,7 +469,7 @@ function mapCard(r, alts){
   const tb=el('button',{class:'chip',type:'button','aria-pressed':String(state.tiles),text:state.tiles?'Fondo de mapa: sí':'Fondo de mapa: no'}); tb.addEventListener('click',()=>{ state.tiles=!state.tiles; render(); }); row.append(tb);
   box.append(row);
   const lg=el('div',{class:'note'});
-  lg.textContent='Dorado: la atracción elegida. Verde con número: las sugeridas (mismo número que en la lista). Puntos: las demás; toque uno para cambiar.'+(stops.length>1?' Línea roja punteada: la ruta del plan de hoy.':'')+' El fondo se descarga de internet; sin conexión se ven solo los puntos.';
+  lg.textContent='Rojo: la atracción elegida. Azul con número: las sugeridas (mismo número que en la lista). Puntos: las demás; toque uno para cambiar.'+(stops.length>1?' Línea roja punteada: la ruta del plan de hoy.':'')+' El fondo se descarga de internet; sin conexión se ven solo los puntos.';
   box.append(lg);
   if (state.tiles) box.append(el('div',{class:'note',text:'Mapa de fondo: © colaboradores de OpenStreetMap.'}));
   if (r.c){
@@ -469,7 +506,7 @@ function render(){
     else v.append(el('p',{class:'note',text:'Esta atracción no tiene perfil por hora en los datos: se compara contra el promedio del día.'}));
     const pa = passAdvice(r,w);
     if (pa && !(state.pass && covered(r,state.park))){ const p=el('p'); p.innerHTML='<b>Pase:</b> '+pa; v.append(p); }
-    if (d.level==='go'||d.level==='ok'){ const p=el('p'); p.innerHTML='<b>Mejor hora para esta:</b> '+bestText(r)+'.'; v.append(p); }
+    if (d.level==='go'||d.level==='ok'){ const p=el('p'); p.innerHTML='<b>Mejor hora para esta:</b> '+bestText(r).replace(/\.$/,'')+'.'; v.append(p); }
   }
   if (r.nota){ const p=el('p'); p.textContent=r.nota; v.append(p); }
   out.append(v);
@@ -515,6 +552,7 @@ function renderDays(){
 }
 function renderPlan(){
   const box=$('plan'); box.textContent='';
+  setTitle(curTab);
   const d=DAYS.find(x=>x.k===state.day); if(!d){ box.hidden=true; return; }
   box.hidden=false;
   const pl=PLAN[d.park], used=usedFor(d.k);
@@ -563,7 +601,13 @@ function renderPlan(){
   box.append(el('p',{class:'note',text:'Hechas: '+done+' de '+total+'. Toque una atracción para comparar su espera de ahora con las estadísticas. Multi Pass: 3 selecciones al reservar (máximo una de Nivel 1; Animal Kingdom no tiene niveles); al usar una, pueden agregar otra. Con entradas que empiecen el lunes 25, reserven el viernes 22 de enero a las 6:00 a. m. de Costa Rica.'}));
 }
 
+function setTitle(t){
+  const d=DAYS.find(x=>x.k===state.day);
+  document.querySelector('header h1').textContent={hoy:'Hoy',fila:'¿Hago fila?',nina:'La niña',antes:'Antes de ir'}[t];
+  document.querySelector('header .eyebrow').textContent=(t==='hoy'&&d)?DATA[d.park].name+' · '+d.lab.replace('Lun','lunes').replace('Mar','martes').replace('Mié','miércoles').replace('Jue','jueves').replace('Vie','viernes'):'Disney y Epic · enero 2027';
+}
 function showTab(t){
+  curTab=t; setTitle(t);
   document.querySelectorAll('[data-tab]').forEach(n=>n.hidden=n.getAttribute('data-tab')!==t);
   document.querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-selected',String(b.getAttribute('data-go')===t)));
   window.scrollTo(0,0);
