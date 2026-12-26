@@ -187,6 +187,8 @@ h1{font-size:30px}
     <div class="step" id="sn">¿A qué sube la niña? (97 cm)</div>
     <div class="chips" id="kparks" role="group" aria-label="Parque"></div>
     <div id="kid"></div>
+    <label class="note" for="kname">Nombre para mostrar (se guarda solo en este teléfono)</label>
+    <input id="kname" type="text" autocomplete="off" maxlength="20" style="min-height:48px;font:inherit;font-size:17px;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:0 14px">
   </section>
 
   <section class="card" data-tab="antes" hidden aria-labelledby="sa">
@@ -677,6 +679,19 @@ function init(){
   renderTodo();
 }
 init();
+
+/* Nombre propio: vive solo en este dispositivo; el código dice "la niña". */
+(function(){
+  const DEF='';
+  let n=DEF; try{ const v=localStorage.getItem('vale-nombre'); if(v!==null) n=v; }catch(e){}
+  const inp=$('kname'); inp.value=n;
+  inp.addEventListener('change',()=>{ try{ localStorage.setItem('vale-nombre',inp.value.trim()); }catch(e){} location.reload(); });
+  if(!n) return;
+  const fix=t=>{ const v=t.nodeValue.replace(/\b[Ll]a niña/g,()=>n); if(v!==t.nodeValue) t.nodeValue=v; };
+  const walk=root=>{ if(root.nodeType===3) return fix(root); const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); let t; while((t=w.nextNode())) if(!t.parentNode.closest('script,style')) fix(t); };
+  walk(document.body);
+  new MutationObserver(ms=>ms.forEach(m=>{ if(m.type==='characterData') fix(m.target); else m.addedNodes.forEach(walk); })).observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
 
 </script>
 <script>try{if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(function(){});}catch(e){}</script>
