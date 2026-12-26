@@ -726,7 +726,7 @@ init();
 
 /* Nombre propio: vive solo en este dispositivo; el código dice "la niña". */
 (function(){
-  const DEF='';
+  const DEF='Ali';
   let n=DEF; try{ const v=localStorage.getItem('vale-nombre'); if(v!==null) n=v; }catch(e){}
   const inp=$('kname'); inp.value=n;
   inp.addEventListener('change',()=>{ try{ localStorage.setItem('vale-nombre',inp.value.trim()); }catch(e){} location.reload(); });
