@@ -173,6 +173,16 @@ section[data-tab="hoy"] #days{margin:0;padding:2px 0}
 .tabs button[aria-selected="true"]{background:none;color:var(--gold)}
 .tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #sa{display:none}
+.mpbox{background:var(--panel);border-radius:18px;padding:14px;margin-bottom:12px}
+#mpall .mpbox{background:var(--panel2);margin:12px 0 0}
+.mpbox h3{margin:0 0 8px;font-size:17px}
+.mpbox ol{margin:0;padding:0;list-style:none}
+.mpbox li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-top:.5px solid var(--line);font-size:16px;font-weight:600}
+.mpbox p{margin:6px 0 0;font-size:14px;color:var(--muted);line-height:1.4}
+.lv{flex:none;font-size:12px;border-radius:99px;padding:3px 9px;background:#E5E5EA;color:#111}
+.lv.l1{background:#A64B00;color:#fff}
+.lv.l2{background:#0066D6;color:#fff}
+.rule{margin:0;font-size:16px;line-height:1.45}
 </style>
 </head>
 <body>
@@ -233,6 +243,12 @@ section[data-tab="hoy"] #days{margin:0;padding:2px 0}
     <div id="todo" class="prows"></div>
   </section>
 
+  <section class="card" data-tab="antes" aria-labelledby="smp" hidden>
+    <div class="step" id="smp">Multi Pass: qué elegir</div>
+    <p class="rule"><b>3 atracciones por parque y por día:</b> máximo <b>1 de Nivel 1</b> y <b>2 de Nivel 2</b>. También se vale 3 de Nivel 2, pero no 2 de Nivel 1.</p>
+    <div id="mpall"></div>
+  </section>
+
   <p class="note">Datos: thrill-data.com (esperas estándar, consultadas el 5 de diciembre de 2026): promedio, máximo y espera típica por hora. Las atracciones sin perfil por hora usan el promedio del día. Horarios: Disney publicado (ThemeParks.wiki); Epic el 27 de enero: 10:00 a 8:00 p. m., confirmado por Universal (la entrada anticipada de 9:00 es solo para hoteles de Universal). Esperas en vivo: ThemeParks.wiki; las zonas y las alturas son aproximadas. Ubicaciones de las atracciones: ThemeParks.wiki (aproximadas); los minutos a pie son una estimación con coche de bebé. Confirme todo en la app del parque. La espera que marca la app puede ser mayor o menor a la real.</p>
 </main>
 <nav class="tabs" role="tablist" aria-label="Secciones">
@@ -253,7 +269,7 @@ const PARKID = {mk:'75ea578a-adc8-4116-a54d-dccb60765ef9',hs:'288747d1-8b4f-4a64
 const $ = id => document.getElementById(id);
 const PARK_ORDER = ['mk','ak','epcot','hs','epic'];
 const PX = {"epcot": {"Akershus": [28.370588, -81.546728]}};
-const PLAN = {"ak":{"r":"Flight of Passage a las 8:00 en fila estándar. Reserven Everest, Na'vi y Safari entre 9:30 y 11:30; al usar una, agreguen Kali si está abierta. Aquí no hay niveles.","w":[["7:30","","Llegar a la puerta (abre 8:00). Sin entrada anticipada (es solo para hoteles de Disney).","-","Todos"],["8:00","Avatar Flight of Passage","","Fila","Adultos; la niña espera con un adulto (Rider Switch)"],["9:30","Expedition Everest","","Multi Pass","Adultos con Rider Switch (112 cm)"],["10:30","Na'vi River Journey","","Multi Pass","Todos"],["11:30","Kilimanjaro Safaris","","Multi Pass","Todos"],["12:30","","Almuerzo","-","Todos"],["13:30","Gorilla Falls Exploration Trail","","Fila","Todos"],["14:00","Wildlife Express Train","","Fila","Todos"],["14:30","Festival of the Lion King","","Show","Todos"],["15:00","Kali River Rapids","","Multi Pass","Todos (la niña mide 100 cm). Agregar si está abierta"],["16:00","Zootopia: Better Zoogether!","","Fila","Todos"],["16:30","Bluey's Wild World","","Fila","Todos"],["17:15","","Segunda vuelta con lo que quedó (Everest está en 26 min a las 5:00 p. m.)","-","Todos"],["18:00","","Salida a Disney Springs: cena (7:00 p. m.). Ese día Animal Kingdom no tiene desfiles ni espectáculo nocturno (calendario de Disney)","-","Todos"]]},"epcot":{"r":"Reserven Frozen (Nivel 1), Spaceship Earth y Soarin' en horarios tempranos; al usar una, agreguen Remy y Test Track. Guardians en fila estándar a las 9:00.","w":[["8:30","","Llegar a la puerta (abre 9:00)","-","Todos"],["9:00","Guardians of the Galaxy","","Fila","Adultos; la niña espera con un adulto (Rider Switch, 107 cm)"],["9:45","Spaceship Earth","","Multi Pass","Todos"],["10:30","Soarin' Across America","","Multi Pass","Todos si la niña llega a 102 cm con zapatos; si no, Rider Switch"],["11:30","Frozen Ever After","","Multi Pass","Todos"],["12:15","Gran Fiesta Tour","","Fila","Todos"],["13:00","","ALMUERZO: Akershus Royal Banquet Hall (Noruega)","Reserva","Todos"],["14:30","Remy's Ratatouille","","Multi Pass","Todos. Agregar"],["15:30","Test Track","","Multi Pass","Todos si la niña llega a 102 cm con zapatos; si no, Rider Switch. Agregar"],["16:30","Living with the Land","","Fila","Todos"],["17:00","The Seas with Nemo","","Fila","Todos"],["17:30","Journey Into Imagination","","Fila","Todos"],["18:15","Mission: SPACE","","Fila","La niña solo si llega a 102 cm con zapatos. Opcional"],["20:15","","Luminous: The Symphony of Us, 9:00 p. m. (confirmado por Disney). Busquen sitio en el World Showcase Lagoon 30 a 45 min antes. Cena ligera al salir","-","Todos"]]},"epic":{"r":"Epic abre 10:00 (confirmado). Lo corto va primero en fila (Dragon Racer's 24, Hiccup 28, Monsters 22); Express en Werewolf, Mario Kart, Yoshi, Mine-Cart y Ministry. Fyre Drill está cerrada.","w":[["9:30","","Llegar a la puerta (abre 10:00, confirmado; sin entrada anticipada: no se hospedan en Universal).","-","4 adultos"],["10:00","Dragon Racer","","Fila","4 adultos"],["10:30","Hiccup's Wing Gliders","","Fila","4 adultos"],["11:00","Curse of the Werewolf","","Express","4 adultos"],["11:30","Monsters Unchained","","Fila","4 adultos"],["12:00","Mario Kart","","Express","4 adultos"],["13:00","Yoshi's Adventure","","Express","4 adultos"],["13:30","Mine-Cart Madness","","Express","4 adultos"],["14:15","","Almuerzo","-","4 adultos"],["15:00","Harry Potter and the Battle","","Express","4 adultos"],["15:45","Le Cirque Arcanus","","Show","4 adultos"],["17:00","Stardust Racers","","Fila","4 adultos"],["17:45","Constellation Carousel","","Fila","4 adultos"],["18:15","","Meet Toothless: se omite (fila larga todo el día y no entra con Express). Fyre Drill: cerrada.","-","4 adultos"],["18:30","","The Untrainable Dragon (show) y Bowser Jr. Challenge; cena ligera al salir","-","4 adultos"]]},"mk":{"r":"Reserven Peter Pan (Nivel 1), Space Mountain y Haunted Mansion en horarios tempranos; al usar una, agreguen otra. Seven Dwarfs a las 9:00 y TRON después de los fuegos, los dos en fila estándar. Pirates está cerrada.","w":[["8:30","","Llegar a la puerta (abre 9:00)","-","Todos"],["9:00","Seven Dwarfs Mine Train","","Fila","Todos (la niña mide 100 cm)"],["10:00","Space Mountain","","Multi Pass","Adultos con Rider Switch (112 cm)"],["10:45","Haunted Mansion","","Multi Pass","Todos"],["11:30","Peter Pan's Flight","","Multi Pass","Todos"],["12:15","Big Thunder Mountain","","Multi Pass","Todos. Agregar"],["13:00","","Almuerzo","-","Todos"],["14:00","Jungle Cruise","","Multi Pass","Todos. Agregar"],["14:45","Tiana's Bayou Adventure","","Multi Pass","Todos si la niña llega a 102 cm con zapatos; si no, Rider Switch. Agregar; confirmar que esté abierta"],["15:30","The Many Adventures of Winnie","","Fila","Todos"],["16:15","Under the Sea","","Fila","Todos"],["17:00","\"it's a small world\"","","Fila","Todos"],["17:45","Mickey's PhilharMagic","","Fila","Todos"],["18:30","","Cena ligera","-","Todos"],["19:15","","Buscar lugar para los fuegos","-","Todos"],["20:00","","Fuegos artificiales Happily Ever After, 8:00 p. m. (el parque cierra 9:00 p. m.)","-","Todos"],["20:20","TRON Lightcycle","","Fila","Adultos (122 cm). Entrar a la fila antes de las 9:00 p. m.; la niña espera con un adulto (Rider Switch)"]]},"hs":{"r":"Reserven Slinky (Nivel 1), Tower of Terror y Toy Story en horarios tempranos; al usar una, agreguen Runaway Railway y Smugglers Run. Rise en fila estándar a la apertura.","w":[["8:30","","Llegar a la puerta (abre 9:00). Ir directo a Galaxy's Edge, al fondo del parque.","-","Todos"],["9:00","Star Wars: Rise","","Fila","Todos si la niña llega a 102 cm con zapatos; si no, Rider Switch"],["10:15","Toy Story Mania","","Multi Pass","Todos"],["11:00","Slinky Dog Dash","","Multi Pass","Todos"],["11:45","The Twilight Zone Tower of Terror","","Multi Pass","Todos si la niña llega a 102 cm con zapatos; si no, Rider Switch"],["12:30","","Almuerzo","-","Todos"],["13:30","The Little Mermaid","","Show","Todos"],["14:30","Mickey & Minnie's Runaway","","Multi Pass","Todos. Agregar"],["15:15","Millennium Falcon","","Multi Pass","Todos. Agregar"],["16:00","Rock 'n' Roller Coaster","","Multi Pass","Adultos con Rider Switch (122 cm). Agregar si hay"],["17:00","Alien Swirling Saucers","","Fila","Todos (81 cm)"],["19:30","","Cena ligera. Espectáculos (confirmados por Disney): Wonderful World of Animation 9:00 p. m. y Fantasmic! 9:30 p. m., ambos al cierre del parque (9:00 p. m.). Es tarde para la niña: opcional","-","Todos"]]}};
+const PLAN = {"ak":{"r":"Flight of Passage a las 8:00 en fila estándar.","w":[["7:30","","Llegar a la puerta (abre 8:00). Sin entrada anticipada (es solo para hoteles de Disney).","-","Todos"],["8:00","Avatar Flight of Passage","","Fila","Adultos; la niña espera con un adulto (Rider Switch)"],["9:30","Expedition Everest","","Multi Pass","Adultos con Rider Switch (112 cm)"],["10:30","Na'vi River Journey","","Multi Pass","Todos"],["11:30","Kilimanjaro Safaris","","Multi Pass","Todos"],["12:30","","Almuerzo","-","Todos"],["13:30","Gorilla Falls Exploration Trail","","Fila","Todos"],["14:00","Wildlife Express Train","","Fila","Todos"],["14:30","Festival of the Lion King","","Show","Todos"],["15:00","Kali River Rapids","","Multi Pass","Todos (la niña mide 100 cm). Agregar si está abierta"],["16:00","Zootopia: Better Zoogether!","","Fila","Todos"],["16:30","Bluey's Wild World","","Fila","Todos"],["17:15","","Segunda vuelta con lo que quedó (Everest está en 26 min a las 5:00 p. m.)","-","Todos"],["18:00","","Salida a Disney Springs: cena (7:00 p. m.). Ese día Animal Kingdom no tiene desfiles ni espectáculo nocturno (calendario de Disney)","-","Todos"]]},"epcot":{"r":"Guardians en fila estándar a las 9:00.","w":[["8:30","","Llegar a la puerta (abre 9:00)","-","Todos"],["9:00","Guardians of the Galaxy","","Fila","Adultos; la niña espera con un adulto (Rider Switch, 107 cm)"],["9:45","Spaceship Earth","","Multi Pass","Todos"],["10:30","Soarin' Across America","","Multi Pass","Todos si la niña llega a 102 cm con zapatos; si no, Rider Switch"],["11:30","Frozen Ever After","","Multi Pass","Todos"],["12:15","Gran Fiesta Tour","","Fila","Todos"],["13:00","","ALMUERZO: Akershus Royal Banquet Hall (Noruega)","Reserva","Todos"],["14:30","Remy's Ratatouille","","Multi Pass","Todos. Agregar después"],["15:30","Test Track","","Multi Pass","Todos si la niña llega a 102 cm con zapatos; si no, Rider Switch. Agregar después"],["16:30","Living with the Land","","Fila","Todos"],["17:00","The Seas with Nemo","","Fila","Todos"],["17:30","Journey Into Imagination","","Fila","Todos"],["18:15","Mission: SPACE","","Fila","La niña solo si llega a 102 cm con zapatos. Opcional"],["20:15","","Luminous: The Symphony of Us, 9:00 p. m. (confirmado por Disney). Busquen sitio en el World Showcase Lagoon 30 a 45 min antes. Cena ligera al salir","-","Todos"]]},"epic":{"r":"Epic abre 10:00 (confirmado). Lo corto va primero en fila (Dragon Racer's 24, Hiccup 28, Monsters 22); Express en Werewolf, Mario Kart, Yoshi, Mine-Cart y Ministry. Fyre Drill está cerrada.","w":[["9:30","","Llegar a la puerta (abre 10:00, confirmado; sin entrada anticipada: no se hospedan en Universal).","-","4 adultos"],["10:00","Dragon Racer","","Fila","4 adultos"],["10:30","Hiccup's Wing Gliders","","Fila","4 adultos"],["11:00","Curse of the Werewolf","","Express","4 adultos"],["11:30","Monsters Unchained","","Fila","4 adultos"],["12:00","Mario Kart","","Express","4 adultos"],["13:00","Yoshi's Adventure","","Express","4 adultos"],["13:30","Mine-Cart Madness","","Express","4 adultos"],["14:15","","Almuerzo","-","4 adultos"],["15:00","Harry Potter and the Battle","","Express","4 adultos"],["15:45","Le Cirque Arcanus","","Show","4 adultos"],["17:00","Stardust Racers","","Fila","4 adultos"],["17:45","Constellation Carousel","","Fila","4 adultos"],["18:15","","Meet Toothless: se omite (fila larga todo el día y no entra con Express). Fyre Drill: cerrada.","-","4 adultos"],["18:30","","The Untrainable Dragon (show) y Bowser Jr. Challenge; cena ligera al salir","-","4 adultos"]]},"mk":{"r":"Seven Dwarfs a las 9:00 y TRON después de los fuegos, los dos en fila estándar. Pirates está cerrada.","w":[["8:30","","Llegar a la puerta (abre 9:00)","-","Todos"],["9:00","Seven Dwarfs Mine Train","","Fila","Todos (la niña mide 100 cm)"],["10:00","Space Mountain","","Multi Pass","Adultos con Rider Switch (112 cm)"],["10:45","Haunted Mansion","","Multi Pass","Todos"],["11:30","Peter Pan's Flight","","Multi Pass","Todos"],["12:15","Big Thunder Mountain","","Multi Pass","Todos. Agregar después"],["13:00","","Almuerzo","-","Todos"],["14:00","Jungle Cruise","","Multi Pass","Todos. Agregar después"],["14:45","Tiana's Bayou Adventure","","Multi Pass","Todos si la niña llega a 102 cm con zapatos; si no, Rider Switch. Agregar; confirmar que esté abierta"],["15:30","The Many Adventures of Winnie","","Fila","Todos"],["16:15","Under the Sea","","Fila","Todos"],["17:00","\"it's a small world\"","","Fila","Todos"],["17:45","Mickey's PhilharMagic","","Fila","Todos"],["18:30","","Cena ligera","-","Todos"],["19:15","","Buscar lugar para los fuegos","-","Todos"],["20:00","","Fuegos artificiales Happily Ever After, 8:00 p. m. (el parque cierra 9:00 p. m.)","-","Todos"],["20:20","TRON Lightcycle","","Fila","Adultos (122 cm). Entrar a la fila antes de las 9:00 p. m.; la niña espera con un adulto (Rider Switch)"]]},"hs":{"r":"Rise en fila estándar a la apertura.","w":[["8:30","","Llegar a la puerta (abre 9:00). Ir directo a Galaxy's Edge, al fondo del parque.","-","Todos"],["9:00","Star Wars: Rise","","Fila","Todos si la niña llega a 102 cm con zapatos; si no, Rider Switch"],["10:15","Toy Story Mania","","Multi Pass","Todos"],["11:00","Slinky Dog Dash","","Multi Pass","Todos"],["11:45","The Twilight Zone Tower of Terror","","Multi Pass","Todos si la niña llega a 102 cm con zapatos; si no, Rider Switch"],["12:30","","Almuerzo","-","Todos"],["13:30","The Little Mermaid","","Show","Todos"],["14:30","Mickey & Minnie's Runaway","","Multi Pass","Todos. Agregar después"],["15:15","Millennium Falcon","","Multi Pass","Todos. Agregar después"],["16:00","Rock 'n' Roller Coaster","","Multi Pass","Adultos con Rider Switch (122 cm). Agregar si hay"],["17:00","Alien Swirling Saucers","","Fila","Todos (81 cm)"],["19:30","","Cena ligera. Espectáculos (confirmados por Disney): Wonderful World of Animation 9:00 p. m. y Fantasmic! 9:30 p. m., ambos al cierre del parque (9:00 p. m.). Es tarde para la niña: opcional","-","Todos"]]}};
 var curTab='hoy';
 const DAYS = [
   { k:'d25', date:'2027-01-25', lab:'Lun 25', park:'ak' },
@@ -553,6 +569,26 @@ function renderDays(){
   });
   const on=box.querySelector('[aria-pressed="true"]'); if(on && box.clientWidth) box.scrollLeft=Math.max(0,on.offsetLeft-box.offsetLeft-18);
 }
+/* Multi Pass: las 3 que se eligen al comprar. [atracción, nivel] */
+const MPADV={
+  mk:{p:[["Peter Pan's Flight",1],["Space Mountain",2],["Haunted Mansion",2]],alt:'Si no hay Peter Pan: Big Thunder o Jungle Cruise (también Nivel 1).',add:'Big Thunder, Jungle Cruise, Tiana\'s'},
+  epcot:{p:[["Frozen Ever After",1],["Soarin' Across America",2],["Spaceship Earth",2]],alt:'Si no hay Frozen: Remy (también Nivel 1).',add:'Remy y Test Track'},
+  hs:{p:[["Slinky Dog Dash",1],["Toy Story Mania!",2],["The Twilight Zone Tower of Terror",2]],alt:'Si no hay Slinky: Runaway Railway (también Nivel 1).',add:'Runaway Railway, Smugglers Run, Rock \'n\' Roller'},
+  ak:{p:[["Expedition Everest",0],["Na'vi River Journey",0],["Kilimanjaro Safaris",0]],alt:'Aquí no hay niveles: son 3 cualesquiera.',add:'Kali River Rapids, si está abierta'}
+};
+const DAYNAME={ak:'Lunes 25 · Animal Kingdom',epcot:'Martes 26 · EPCOT',mk:'Jueves 28 · Magic Kingdom',hs:'Viernes 29 · Hollywood Studios'};
+function mpCard(park,title){
+  const m=MPADV[park], box=el('div',{class:'mpbox'});
+  box.append(el('h3',{text:title}));
+  const ol=el('ol');
+  m.p.forEach(([n,t])=>{ const li=el('li'); li.append(el('span',{text:n}), el('b',{class:'lv l'+t,text:t?'Nivel '+t:'Sin nivel'})); ol.append(li); });
+  box.append(ol, el('p',{text:m.alt}), el('p',{text:'Después de usar la primera, agreguen de una en una: '+m.add+'.'}));
+  return box;
+}
+function renderMpAll(){
+  const box=$('mpall'); box.textContent='';
+  ['ak','epcot','mk','hs'].forEach(k=>box.append(mpCard(k,DAYNAME[k])));
+}
 function renderPlan(){
   const box=$('plan'); box.textContent='';
   setTitle(curTab);
@@ -575,6 +611,7 @@ function renderPlan(){
   }
   const prog=el('div',{class:'prog',role:'img','aria-label':nDone+' de '+pl.w.length+' pasos'}); const bar=el('i'); bar.style.width=(100*nDone/pl.w.length)+'%'; prog.append(bar);
   box.append(card, prog, el('p',{class:'note',text:pl.r}));
+  if (MPADV[d.park]) box.append(mpCard(d.park,'Multi Pass: elijan estas 3 al comprar'));
   const list=el('div',{class:'prows'});
   let done=0, total=0, prev=null;
   const walk=c=>{ if(!c) return ''; const t=prev?'~'+walkMin(prev,c)+' min a pie desde el paso anterior':''; prev=c; return t; };
@@ -595,7 +632,11 @@ function renderPlan(){
       wt=walk(r.c);
       total++; if(used['p'+i]) done++;
     } else { head.append(el('span',{class:'ptxt',text:txt})); if (d.park==='epcot' && /Akershus/.test(txt)) wt=walk(PX.epcot.Akershus); }
-    if (mode && mode!=='-') head.append(el('span',{class:'ptag m-'+mode.replace(/\s/g,''),text:mode}));
+    if (mode && mode!=='-'){
+      let tag=mode;
+      if (mode==='Multi Pass' && MPADV[d.park]){ const a=MPADV[d.park].p.find(y=>findRide(d.park,y[0])===findRide(d.park,pre)); tag=a?('MP al comprar'+(a[1]?' · Nivel '+a[1]:'')):'MP agregar después'; }
+      head.append(el('span',{class:'ptag m-'+mode.replace(/\s/g,''),text:tag}));
+    }
     body.append(head);
     { const parts=[(pre&&who)?who:null, wt||null].filter(Boolean); if (parts.length) body.append(el('div',{class:'pwho',text:parts.join(' · ')})); }
     row.append(cb,body); list.append(row);
@@ -633,7 +674,7 @@ const TODO=[
  ['epic','Ahora','Comprar entrada y Express de Epic para todos los adultos que van el miércoles 27'],
  ['aker','Ahora','Confirmar la reserva de Akershus: martes 26, 1:00 p. m.'],
  ['cena','Ahora','Confirmar la cena en Disney Springs: lunes 25, 7:00 p. m.'],
- ['mp','Vie 22 ene, 6:00 a. m. (CR)','Comprar Multi Pass de los 4 días y elegir las 3 primeras de cada parque (si las entradas empiezan el 25)'],
+ ['mp','Vie 22 ene, 6:00 a. m. (CR)','Comprar Multi Pass de los 4 días y elegir 3 por parque: máximo 1 de Nivel 1 y 2 de Nivel 2 (si las entradas empiezan el 25)'],
  ['open','Semana del viaje','Revisar en la app que Tiana\'s y Kali River Rapids estén abiertas'],
  ['apps','Antes de viajar','Instalar las apps de Disney y Universal e iniciar sesión'],
  ['bag','Maleta','Zapatos cómodos, ponchos, bloqueador, batería portátil, ropa de cambio y coche para la niña']
@@ -723,7 +764,7 @@ function init(){
   $('pass').addEventListener('change',e=>{ state.pass=e.target.checked; render(); });
   renderDays(); renderPlan(); renderParks(); renderRides(); syncControls(); render();
   document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{ const t=b.getAttribute('data-go'); if(t==='nina'){ kpark=null; renderKid(); } showTab(t); }));
-  renderTodo();
+  renderTodo(); renderMpAll();
 }
 init();
 
